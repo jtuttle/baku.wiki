@@ -1,6 +1,6 @@
 ## Quick Start
 
-Create Components to hold the data that represents an entity by overriding `Baku::Component` and calling `super()` in the constructor. In a pure ECS approach, Components should contain only data. The example Component below stores the x and y coordinates of an entity in a 2D space. See the [[Components]] section for more details.
+Components represent all the data that make up an Entity. Create a Component by overriding `Baku::Component` and calling `super()` in the constructor. In a pure ECS approach, Components should contain only data and possibly helper methods to shape the data where necessary. The `TransformComponent` and `VelocityComponent` examples below store the x and y position and velocity of an Entity in a 2D space. See the [[Components]] section for more details.
 
 ```
 class TransformComponent < Baku::Component
@@ -13,9 +13,20 @@ class TransformComponent < Baku::Component
     @y = y
   end
 end
+
+class VelocityComponent < Baku::Component
+  attr_accessor :x, :y
+
+  def initialize(x, y)
+    super()
+
+    @x = x
+    @y = y
+  end
+end
 ```
 
-Create systems to contain your game logic by overriding `Baku::System` and calling `super()` to specify the Components that an entity must possess in order for it to be processed by the System. The example System below will only operate on entities that possess both a `TransformComponent` and a `VelocityComponent`. You will also need to specify whether the System should be run during the `:update` or `:draw` loop. See the [[Systems]] section for more details.
+Systems contain your game logic. Each system operates on all Entities that have the specified set of Components. Create a System by overriding `Baku::System` and calling `super()` to specify the Components that an entity must possess in order for it to be processed by the System. The example `MovementSystem` below will only process entities that possess both a `TransformComponent` and a `VelocityComponent`. You will also need to specify whether the System should be run during the `:update` or `:draw` loop. See the [[Systems]] section for more details.
 
 ```
 class MovementSystem < Baku::System
@@ -30,7 +41,7 @@ class MovementSystem < Baku::System
 end
 ```
 
-In your game initialization logic, create a `Baku::World` instance and register any systems you want to use. In the below example, we register our example `MovementSystem` from above and create an Entity with the Components that will cause it to be processed by the system. See the [[World]] section for more details.
+The World is the glue that ties the ECS ecosystem together. It contains all of your Entities and the Systems that process them. In your game initialization logic, create a `Baku::World` instance and register any systems you want to use. In the below example, we register our example `MovementSystem` from above and create an Entity with both a `TransformComponent` and a `VelocityComponent` so that it will be processed by the `MovementSystem`. See the [[World]] section for more details.
 
 ```
 def game_initialization
@@ -43,10 +54,14 @@ def game_initialization
 end
 ```
 
-In your game's update and draw loops, call the `Baku::World` instance's `#update` and `#draw` methods. If possible, you'll likely want to keep track of the milliseconds between frames and pass that to the `#update` method if you're planning to use the ECS for anything that needs it, such as sprite animation frame timing.
+In your game's update and draw loops, call the `Baku::World` instance's `#update` and `#draw` methods. If possible, you'll likely want to keep track of the milliseconds between frames and pass that to the `#update` method if you're planning to use the ECS for anything that needs it, such as smoothing out frame progression on sprite animations.
 
 ```
 def game_update_loop
+  current_ms = Gosu::milliseconds()
+  delta_ms = current_ms - @prev_ms
+  @prev_ms = current_ms
+
   @world.update(delta_ms)
 end
 
