@@ -1,4 +1,38 @@
-## Quick Start
+## Setting up Gosu with Baku
+
+First, follow the instructions to [install Gosu](https://www.libgosu.org/ruby.html), then set up an empty Gosu game window in `quick_start.rb` like so:
+
+```
+require 'gosu'
+
+class QuickStart < Gosu::Window
+  def initialize
+    super 640, 480
+    self.caption = "Quick Start"
+    
+  end
+  
+  def update
+
+  end
+  
+  def draw
+
+  end
+end
+
+QuickStart.new.show
+```
+
+Make sure it runs by typing the following command:
+
+```
+$ ruby quick_start.rb
+```
+
+Next, install Baku by following the [installation instructions](https://github.com/jtuttle/baku#installation) on the repository's README.
+
+## Your First Components
 
 Components represent all the data that make up an Entity. Create a Component by overriding `Baku::Component` and calling `super()` in the constructor. In a pure ECS approach, Components should contain only data and possibly helper methods to shape the data where necessary. The `TransformComponent` and `VelocityComponent` examples below store the x and y position and velocity of an Entity in a 2D space. See the [[Components]] section for more details.
 
