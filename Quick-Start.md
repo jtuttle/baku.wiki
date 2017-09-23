@@ -13,7 +13,9 @@ class TransformComponent < Baku::Component
     @y = y
   end
 end
+```
 
+```
 class VelocityComponent < Baku::Component
   attr_accessor :x, :y
 
