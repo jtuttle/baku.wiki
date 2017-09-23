@@ -71,3 +71,5 @@ def game_draw_loop
   @world.draw
 end
 ```
+
+That should be enough to get you started with an entity that has a position and velocity in your game! Now hook it up to an `InputSystem` to make it move or add a `SpriteRenderSystem` to draw it on the screen. Check out the [Asteroids example](https://github.com/jtuttle/baku-examples/tree/master/asteroids) in the Baku example repository for a more complete example of what Baku can do.
