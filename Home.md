@@ -3,5 +3,5 @@ Baku is an Entity Component System (ECS) framework written in Ruby that is loose
 
 ### Next Steps
 * Follow the [[Quick Start Guide|Quick-Start]] to get up and running with Baku quickly.
-* Read the [[Entity Component System]] section for more details about the ECS approach.
+* Read the [[Intro to ECS|Intro-To-Entity-Component-System-Frameworks]] section for more details about using the ECS approach.
 * Check out the [Asteroids example](https://github.com/jtuttle/baku-examples/tree/master/asteroids) for a more in-depth look at how to use Baku with Gosu.
