@@ -1,4 +1,7 @@
 ## Baku
-Baku is an Entity Component System (ECS) framework written in Ruby. It is loosely modeled after the [Artemis](https://code.google.com/archive/p/artemis-framework/) ECS framework. Baku works nicely with the [Gosu](https://www.libgosu.org/index.html) game engine, but is intended to be generic enough to be used with any project that has a game loop.
+Baku is an Entity Component System (ECS) framework written in Ruby that is loosely modeled after the [Artemis](https://code.google.com/archive/p/artemis-framework/) ECS framework. Baku works nicely with the [Gosu](https://www.libgosu.org/index.html) game engine, but is intended to be generic enough to be used with any project that has a game loop.
 
-Check out the [[Quick Start Guide|Quick-Start]] for a quick tutorial on setting up Baku.
+### Next Steps
+* Follow the [[Quick Start Guide|Quick-Start]] to get up and running with Baku quickly.
+* Read the [[Entity Component System]] section for more details about the ECS approach.
+* Check out the [Asteroids example](https://github.com/jtuttle/baku-examples/tree/master/asteroids) for a more in-depth look at how to use Baku with Gosu.
