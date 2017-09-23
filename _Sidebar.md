@@ -1,6 +1,6 @@
 - **[[Home]]**
 - **[[Quick Start|Quick-Start]]**
-- [[Why ECS?|Entity-Component-System]]
+- **[[Intro to ECS|Intro-To-Entity-Component-System-Frameworks]]**
   * [[World]]
   * [[Entities]]
   * [[Components]]
