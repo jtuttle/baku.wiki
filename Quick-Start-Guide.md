@@ -24,13 +24,13 @@ end
 QuickStart.new.show
 ```
 
-Make sure it runs by typing the following command:
+Try running it from the command line to make sure nothing is wrong:
 
 ```
 $ ruby quick_start.rb
 ```
 
-Next, install Baku by following the [installation instructions](https://github.com/jtuttle/baku#installation) on the repository's README.
+Next, install Baku by following the [installation instructions](https://github.com/jtuttle/baku#installation) on the repository's README. Add `require 'baku'` to the top of `quick_start.rb` and you should be good to go!
 
 ## Your First Components
 
