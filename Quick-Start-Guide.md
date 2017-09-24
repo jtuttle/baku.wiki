@@ -160,24 +160,25 @@ class InputSystem < Baku::System
   end
 
   def process_entity(entity, transform)
+    speed = 5
+
     if Gosu.button_down?(Gosu::KB_UP)
-      transform.y -= 1
+      transform.y -= speed
     elsif Gosu.button_down?(Gosu::KB_DOWN)
-      transform.y += 1
+      transform.y += speed
     elsif Gosu.button_down?(Gosu::KB_LEFT)
-      transform.x -= 1
+      transform.x -= speed
     elsif Gosu.button_down?(Gosu::KB_RIGHT)
-      transform.x += 1
+      transform.x += speed
     end
   end
 end
 ```
-Note that we must call super in the constructor and pass it a list of the components that an Entity must possess in order to be processed by this system (in this case, `[TransformComponent]`) and also a symbol `:update` that specifies to run this system during the `update` step of the game loop.
+Note that we must call super in the constructor and pass it a list of the components that an Entity must possess in order to be processed by this system and also a symbol that specifies to run this system during the `update` step of the game loop.
 
 We must also override the `System#process_entity` method with `entity` as the first parameter and then one parameter for each Component specified in the constructor.
 
-Our second system will be responsible for drawing our Entity's sprite to the screen:
-
+Our second system will be responsible for drawing our Entity's sprite to the screen. It will require an Entity to have both a SpriteComponent and a TransformComponent and should be run during the `draw` step:
 
 ```
 class SpriteRenderSystem < Baku::System
@@ -186,9 +187,42 @@ class SpriteRenderSystem < Baku::System
   end
   
   def process_entity(entity, sprite, transform)
-    sprite.texture.draw(transform.x, transform.y)
+    sprite.texture.draw(transform.x, transform.y, 0)
   end
 end
 ```
 
-More coming soon...
+Now let's add these Systems to our World. Back in `quick_start.rb`, require both of the Systems at the top:
+
+```
+require_relative 'input_system.rb'
+require_relative 'sprite_render_system.rb'
+```
+
+Then add both Systems to the World just after creating it:
+
+```
+def initialize
+  ...
+  @world = Baku::World.new
+  @world.add_system(InputSystem.new)
+  @world.add_system(SpriteRenderSystem.new)
+  ...
+end
+```
+
+These Systems will now be run during the `update` and `draw` steps of our game.
+
+Start the game again by switching to your terminal and running:
+
+```
+$ ruby quick_start.rb
+```
+
+You should now see your sprite being drawn to the screen and you should be able to move it around with your keyboard.
+
+## Next Steps
+
+That concludes our quick start tutorial. If you would like to see a more complete example, check out the implementation of [Asteroids](https://github.com/jtuttle/baku-examples/asteroids) in the [baku-examples repo](https://github.com/jtuttle/baku-examples). Or you can read more about Entity Component System frameworks in the [[Intro to ECS|Intro-To-Entity-Component-System-Frameworks]] section.
+
+Otherwise, happy Baku-ing!
