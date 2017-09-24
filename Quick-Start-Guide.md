@@ -11,7 +11,7 @@ $ gem install baku
 
 ## Create the Game Window
 
-Create an empty Gosu game window in a file called `quick_start.rb` by extending `Gosu::Window` and implementing the `initialize`, `update`, and `draw` methods.
+Create an empty Gosu game window in a file called `quick_start.rb` by extending `Gosu::Window` and implementing the `initialize`, `update`, and `draw` methods:
 
 ```
 require 'gosu'
