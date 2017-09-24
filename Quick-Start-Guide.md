@@ -11,7 +11,7 @@ gem install baku
 
 ## Create the Game Window
 
-Create an empty Gosu game window in a file called `quick_start.rb` by extending `Gosu::Window` and implementing the `initialize`, `update`, and `draw` methods. Make sure to require both `gosu` and `baku` at the top.
+Create an empty Gosu game window in a file called `quick_start.rb` by extending `Gosu::Window` and implementing the `initialize`, `update`, and `draw` methods. Make sure to require both `gosu` and `baku` at the top and don't forget to call `QuickStart.new.show` at the bottom:
 
 ```
 require 'gosu'
@@ -59,13 +59,15 @@ Now call `@world.update` in your `update` method and `@world.draw` in your `draw
 
 ```
 def update
-  @world.update
+  @world.update(0)
 end
 
 def draw
   @world.draw
 end
 ```
+
+Note that normally you would pass the milliseconds that have elapsed since the last frame into `World#update` but we don't need to worry about that for now so just pass it `0`. These changes will cause our World to run the Systems we're going to create on every iteration of the `update` and `draw` methods in our game loop.
 
 ## Creating an Entity
 
@@ -99,7 +101,7 @@ class TransformComponent < Baku::Component
 end
 ```
 
-Next, create a `SpriteComponent` in `sprite_component.rb` to store the sprite of your Entity so that it can be drawn to the screen:
+Next, create `sprite_component.rb` to store the sprite of your Entity so that it can be drawn to the screen:
 
 ```
 class SpriteComponent < Baku::Component
@@ -113,14 +115,14 @@ class SpriteComponent < Baku::Component
 end
 ```
 
-Let's go back and add these components to our Entity. First, you'll need to make sure you require them in `quick_start.rb`:
+Let's go back and add these components to our Entity. Make sure you require them at the top of `quick_start.rb`:
 
 ```
 require_relative 'transform_component.rb'
 require_relative 'sprite_component.rb'
 ```
 
-Now add the `TransformComponent` and give our Entity x and y coordinates of `(100, 100)`:
+Use `Entity#add_component` to add the `TransformComponent` and give our Entity x and y coordinates of `(100, 100)`:
 
 ```
 def initialize
@@ -130,14 +132,62 @@ def initialize
 end
 ```
 
-Add the `SpriteComponent` and give it any image you want. [OpenGameArt](https://opengameart.org/) is a great place to find a sprite if you don't have anything handy.
+We'll need an image to use as our Entity's sprite. Do a quick Google search or find something on [OpenGameArt](https://opengameart.org/) if you don't have anything handy. Once you've found an image, put it in the same folder as `quick_start.rb`, then load it with Gosu and use it to create the `SpriteComponent` for our Entity:
 
 ```
 def initialize
   ...
   entity = @world.create_entity
   entity.add_component(TransformComponent.new(100, 100))
-  entity.add_component(SpriteComponent.new(Gosu::Image.new("my_sprite.png"),))
+
+  texture = Gosu::Image.new("my_sprite.png")
+  entity.add_component(SpriteComponent.new(texture))
+end
+```
+
+Now we have an Entity with two components. Instead of being an empty shell, it now represents an object in our game that has a position in 2D space and can be drawn to the screen. Next, let's make some Systems to move our sprite around and draw it to the screen.
+
+## Create Systems
+
+Systems contain the logic of our game and can be created by extending `Baku::System`. On each iteration of the game loop, a System will process any Entities that contain the Components specified in the System constructor.
+
+Let's first create `input_system.rb` to move our Entity in response to keyboard input:
+
+```
+class InputSystem < Baku::System
+  def initialize
+    super([TransformComponent], :update)
+  end
+
+  def process_entity(entity, transform)
+    if Gosu.button_down?(Gosu::KB_UP)
+      transform.y -= 1
+    elsif Gosu.button_down?(Gosu::KB_DOWN)
+      transform.y += 1
+    elsif Gosu.button_down?(Gosu::KB_LEFT)
+      transform.x -= 1
+    elsif Gosu.button_down?(Gosu::KB_RIGHT)
+      transform.x += 1
+    end
+  end
+end
+```
+Note that we must call super in the constructor and pass it a list of the components that an Entity must possess in order to be processed by this system (in this case, `[TransformComponent]`) and also a symbol `:update` that specifies to run this system during the `update` step of the game loop.
+
+We must also override the `System#process_entity` method with `entity` as the first parameter and then one parameter for each Component specified in the constructor.
+
+Our second system will be responsible for drawing our Entity's sprite to the screen:
+
+
+```
+class SpriteRenderSystem < Baku::System
+  def initialize
+    super([SpriteComponent, TransformComponent], :draw)
+  end
+  
+  def process_entity(entity, sprite, transform)
+    sprite.texture.draw(transform.x, transform.y)
+  end
 end
 ```
 
