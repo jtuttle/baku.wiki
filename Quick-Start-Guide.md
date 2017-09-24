@@ -11,7 +11,7 @@ $ gem install baku
 
 ## Create the Game Window
 
-Create an empty Gosu game window in a file called `quick_start.rb` by extending `Gosu::Window` and implementing the `initialize`, `update`, and `draw` methods:
+Create an empty Gosu game window in a file called `quick_start.rb` by extending `Gosu::Window` and overriding the `#initialize`, `#update`, and `#draw` methods:
 
 ```
 require 'gosu'
@@ -19,7 +19,7 @@ require 'baku'
 
 class QuickStart < Gosu::Window
   def initialize
-    super 640, 480
+    super(640, 480)
     self.caption = "Quick Start"
     
   end
@@ -36,7 +36,7 @@ end
 QuickStart.new.show
 ```
 
-Before continuing, open your terminal and make sure your empty game window loads by navigating to the folder with `quick_start.rb` and running:
+Before continuing, open your terminal and make sure your empty game window runs by navigating to the folder with `quick_start.rb` and running:
 
 ```
 $ ruby quick_start.rb
@@ -45,7 +45,7 @@ You should see a black 640 x 480 window pop up with the title "Quick Start". If 
 
 ## Creating the World
 
-In your `initialize` method, create a Baku::World instance.
+In your game window's `#initialize` method, create a `Baku::World` instance.
 
 ```
 def initialize
@@ -55,7 +55,7 @@ def initialize
 end
 ```
 
-Now call `@world.update` in your `update` method and `@world.draw` in your `draw` method:
+Now call `@world.update` in your `#update` method and `@world.draw` in your `draw` method:
 
 ```
 def update
@@ -67,7 +67,7 @@ def draw
 end
 ```
 
-Note that normally you would pass the milliseconds that have elapsed since the last frame into `World#update` but we don't need to worry about that for now so just pass it `0`. These changes will cause our World to run the Systems we're going to create on every iteration of the `update` and `draw` methods in our game loop.
+Note that normally you would pass the milliseconds that have elapsed since the last frame into `World#update` but we don't need to worry about that for now so just pass it `0`. These changes will cause our World to run the Systems we're going to create on every iteration of the `#update` and `#draw` methods in our game loop.
 
 ## Creating an Entity
 
@@ -86,7 +86,7 @@ This is a completely empty Entity object. Right now it has no Components and we 
 
 ## Creating Components
 
-Components store the data that defines the behavior of an Entity. To create a Component, we need to override `Baku::Component`. First, create `transform_component.rb` to store the position of your Entity in 2D space:
+Components store the data that defines the behavior of an Entity and can be created by extending `Baku::Component`. First, create `transform_component.rb` to store the position of your Entity in 2D space:
 
 ```
 class TransformComponent < Baku::Component
@@ -101,7 +101,7 @@ class TransformComponent < Baku::Component
 end
 ```
 
-Next, create `sprite_component.rb` to store the sprite of your Entity so that it can be drawn to the screen:
+Next, create `sprite_component.rb` to store a sprite texture for your Entity so that it can be drawn to the screen:
 
 ```
 class SpriteComponent < Baku::Component
@@ -115,7 +115,7 @@ class SpriteComponent < Baku::Component
 end
 ```
 
-Let's go back and add these components to our Entity. Make sure you require them at the top of `quick_start.rb`:
+Let's go back and add these components to our Entity. Make sure you first require them at the top of `quick_start.rb`:
 
 ```
 require_relative 'transform_component.rb'
@@ -132,7 +132,7 @@ def initialize
 end
 ```
 
-We'll need an image to use as our Entity's sprite. Do a quick Google search or find something on [OpenGameArt](https://opengameart.org/) if you don't have anything handy. Once you've found an image, put it in the same folder as `quick_start.rb`, then load it with Gosu and use it to create the `SpriteComponent` for our Entity:
+We'll need an image to use as our Entity's sprite. Do a quick Google search or find something on [OpenGameArt](https://opengameart.org/) if you don't have anything handy. Once you've found an image, put it in the same folder as `quick_start.rb`, then load it with Gosu and use it to create the `SpriteComponent` for our Entity. Make sure you update the image filename in the code below to point to your image:
 
 ```
 def initialize
@@ -145,7 +145,9 @@ def initialize
 end
 ```
 
-Now we have an Entity with two components. Instead of being an empty shell, it now represents an object in our game that has a position in 2D space and can be drawn to the screen. Next, let's make some Systems to move our sprite around and draw it to the screen.
+Now we have an Entity with two components. Instead of being an empty shell, it now represents an object in our game that has a position in 2D space and can be drawn to the screen. Neat!
+
+Next, let's make some Systems that will move our sprite around and draw it to the screen.
 
 ## Create Systems
 
@@ -174,11 +176,12 @@ class InputSystem < Baku::System
   end
 end
 ```
-Note that we must call super in the constructor and pass it a list of the components that an Entity must possess in order to be processed by this system and also a symbol that specifies to run this system during the `update` step of the game loop.
+
+Note that we must call `super` in the constructor and pass it a list of the components that an Entity must possess in order to be processed by this system and also a symbol that specifies to run this system during the `update` step of the game loop.
 
 We must also override the `System#process_entity` method with `entity` as the first parameter and then one parameter for each Component specified in the constructor.
 
-Our second system will be responsible for drawing our Entity's sprite to the screen. It will require an Entity to have both a SpriteComponent and a TransformComponent and should be run during the `draw` step:
+Now let's create a second system that will be responsible for drawing our Entity's sprite to the screen. It will require an Entity to have both a `SpriteComponent` and a `TransformComponent` and should be run during the `draw` step:
 
 ```
 class SpriteRenderSystem < Baku::System
@@ -219,7 +222,7 @@ Start the game again by switching to your terminal and running:
 $ ruby quick_start.rb
 ```
 
-You should now see your sprite being drawn to the screen and you should be able to move it around with your keyboard.
+You should now see your sprite being drawn to the screen and you should be able to move it around with the arrow keys on your keyboard.
 
 ## Next Steps
 
