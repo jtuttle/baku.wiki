@@ -1,9 +1,21 @@
-## Setting up Gosu with Baku
+This example walks you through creating a simple Gosu game window with a single Entity that can be moved with the keyboard and has a sprite that is drawn to the screen.
 
-First, follow the instructions to [install Gosu](https://www.libgosu.org/ruby.html), then set up an empty Gosu game window in `quick_start.rb` like so:
+## Installing Gosu and Baku
+
+If you haven't already, you can install Gosu and Baku with bundler by adding them both to your `Gemfile` and running `bundle` or by simply running:
+
+```
+gem install gosu
+gem install baku
+```
+
+## Create the Game Window
+
+Create an empty Gosu game window in a file called `quick_start.rb` by extending `Gosu::Window` and implementing the `initialize`, `update`, and `draw` methods. Make sure to require both `gosu` and `baku` at the top.
 
 ```
 require 'gosu'
+require 'baku'
 
 class QuickStart < Gosu::Window
   def initialize
@@ -24,17 +36,55 @@ end
 QuickStart.new.show
 ```
 
-Try running it from the command line to make sure nothing is wrong:
+Before continuing, open your terminal and make sure your empty game window loads by navigating to the folder with `quick_start.rb` and running:
 
 ```
 $ ruby quick_start.rb
 ```
+You should see a black 640 x 480 window pop up with the title "Quick Start".
 
-Next, install Baku by following the [installation instructions](https://github.com/jtuttle/baku#installation) on the repository's README. Add `require 'baku'` to the top of `quick_start.rb` and you should be good to go!
+## Creating the World
 
-## Your First Components
+In your `initialize` method, create a Baku::World instance.
 
-Components represent all the data that make up an Entity. Create a Component by overriding `Baku::Component` and calling `super()` in the constructor. In a pure ECS approach, Components should contain only data and possibly helper methods to shape the data where necessary. The `TransformComponent` and `VelocityComponent` examples below store the x and y position and velocity of an Entity in a 2D space. See the [[Components]] section for more details.
+```
+def initialize
+  ...
+
+  @world = Baku::World.new
+end
+```
+
+Now call `@world.update` in your `update` method and `@world.draw` in your `draw` method:
+
+```
+def update
+  @world.update
+end
+
+def draw
+  @world.draw
+end
+```
+
+## Creating an Entity
+
+Now that we have a World object, we can use it to create our first Entity by calling `World#create_entity`:
+
+```
+def initialize
+  ...
+
+  @world = Baku::World.new
+  entity = @world.create_entity
+end
+```
+
+This is a completely empty Entity object. Right now it has no Components and we have not yet created any Systems to process it. Let's create our Components first.
+
+## Creating Components
+
+Components store the data that defines the behavior of an Entity. To create a Component, we need to override `Baku::Component`. First, create `transform_component.rb` to store the position of your Entity in 2D space:
 
 ```
 class TransformComponent < Baku::Component
@@ -49,61 +99,46 @@ class TransformComponent < Baku::Component
 end
 ```
 
-```
-class VelocityComponent < Baku::Component
-  attr_accessor :x, :y
+Next, create a `SpriteComponent` in `sprite_component.rb` to store the sprite of your Entity so that it can be drawn to the screen:
 
-  def initialize(x, y)
+```
+class SpriteComponent < Baku::Component
+  attr_accessor :texture
+
+  def initialize(texture)
     super()
 
-    @x = x
-    @y = y
+    @texture = texture
   end
 end
 ```
 
-Systems contain your game logic. Each system operates on all Entities that have the specified set of Components. Create a System by overriding `Baku::System` and calling `super()` to specify the Components that an entity must possess in order for it to be processed by the System. The example `MovementSystem` below will only process entities that possess both a `TransformComponent` and a `VelocityComponent`. You will also need to specify whether the System should be run during the `:update` or `:draw` loop. See the [[Systems]] section for more details.
+Let's go back and add these components to our Entity. First, you'll need to make sure you require them in `quick_start.rb`:
 
 ```
-class MovementSystem < Baku::System
-  def initialize
-    super([TransformComponent, VelocityComponent], :update)
-  end
-
-  def process_entity(entity, transform, velocity)
-    transform.x += velocity.x
-    transform.y += velocity.y
-  end
-end
+require_relative 'transform_component.rb'
+require_relative 'sprite_component.rb'
 ```
 
-The World is the glue that ties the ECS ecosystem together. It contains all of your Entities and the Systems that process them. In your game initialization logic, create a `Baku::World` instance and register any systems you want to use. In the below example, we register our example `MovementSystem` from above and create an Entity with both a `TransformComponent` and a `VelocityComponent` so that it will be processed by the `MovementSystem`. See the [[World]] section for more details.
+Now add the `TransformComponent` and give our Entity x and y coordinates of `(100, 100)`:
 
 ```
-def game_initialization
-  @world = Baku::World.new
-  @world.add_system(MovementSystem.new)
-
+def initialize
+  ...
   entity = @world.create_entity
-  entity.add_component(TransformComponent)
-  entity.add_component(VelocityComponent)
+  entity.add_component(TransformComponent.new(100, 100))
 end
 ```
 
-In your game's update and draw loops, call the `Baku::World` instance's `#update` and `#draw` methods. If possible, you'll likely want to keep track of the milliseconds between frames and pass that to the `#update` method if you're planning to use the ECS for anything that needs it, such as smoothing out frame progression on sprite animations.
+Add the `SpriteComponent` and give it any image you want. [OpenGameArt](https://opengameart.org/) is a great place to find a sprite if you don't have anything handy.
 
 ```
-def game_update_loop
-  current_ms = Gosu::milliseconds()
-  delta_ms = current_ms - @prev_ms
-  @prev_ms = current_ms
-
-  @world.update(delta_ms)
-end
-
-def game_draw_loop
-  @world.draw
+def initialize
+  ...
+  entity = @world.create_entity
+  entity.add_component(TransformComponent.new(100, 100))
+  entity.add_component(SpriteComponent.new(Gosu::Image.new("my_sprite.png"),))
 end
 ```
 
-That should be enough to get you started with an entity that has a position and velocity in your game! Now hook it up to an `InputSystem` to make it move or add a `SpriteRenderSystem` to draw it on the screen. Check out the [Asteroids example](https://github.com/jtuttle/baku-examples/tree/master/asteroids) in the Baku example repository for a more complete example of what Baku can do.
+More coming soon...
