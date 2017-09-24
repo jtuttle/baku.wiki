@@ -5,8 +5,8 @@ This example walks you through creating a simple Gosu game window with a single 
 If you haven't already, you can install Gosu and Baku with bundler by adding them both to your `Gemfile` and running `bundle` or by simply running:
 
 ```
-gem install gosu
-gem install baku
+$ gem install gosu
+$ gem install baku
 ```
 
 ## Create the Game Window
