@@ -20,11 +20,11 @@ The separation of game logic into Systems that operate on certain subsets of Com
 
 ### Concurrency
 
-Although the order in which you run your Systems is often important, there may be subsets of Systems that can operate in parallel. You could conceivably gain a performance boost by running sets of systems in parallel as long as they operate on different sets of data and don't have any ordering constraints. Baku does not implement any form of concurrency and simply runs your systems in parallel.
-
-More coming soon...
+Although the order in which you run your Systems is often important, there may be subsets of Systems that can operate in parallel. You could conceivably gain a performance boost by running sets of systems in parallel as long as they operate on different sets of data and don't have any ordering constraints. Baku does not yet implement any form of concurrency but this is one potential advantage of ECS frameworks in general.
 
 ## Drawbacks
 
-Coming soon...
+ECS frameworks are great but they do have a few weaknesses. The emphasis on decoupling makes communication between Systems difficult. Although such communication should be minimized wherever possible, it's sometimes easier to just allow it to happen. Communicating between Systems in an ECS framework requires some sort of message queueing System or the passing of messages through Components, which can get a bit messy.
+
+Some pieces of a game also don't fall naturally into an ECS architecture. User interface, for example, is often better architected using a Model View Controller scheme, which doesn't fit nicely into the ECS flow. It's often preferable to handle things like UI outside of the ECS and pass events between the two when necessary.
 
