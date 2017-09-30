@@ -1,1 +1,1 @@
-Coming soon!
+Entities represent the objects in your game world. They are a useful abstraction for bundling together groups of Components and provide several helper methods for doing so. They can also be given Tags, which are just strings or symbols that can be used for retrieving entities either individually or as a group.
