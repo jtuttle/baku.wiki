@@ -226,6 +226,6 @@ You should now see your sprite being drawn to the screen and you should be able 
 
 ## Next Steps
 
-That concludes our quick start tutorial. If you would like to see a more complete example, check out the implementation of [Asteroids](https://github.com/jtuttle/baku-examples/tree/master/asteroids) in the [baku-examples repo](https://github.com/jtuttle/baku-examples). Or you can read more about Entity Component System frameworks in the [[Intro to ECS|Intro-To-Entity-Component-System-Frameworks]] section.
+That concludes our quick start tutorial. If you would like to see a more complete example, check out this example implementation of [Asteroids](https://github.com/jtuttle/baku-examples/tree/master/asteroids). Or you can read more about Entity Component System frameworks in the [[Intro to ECS|Intro-To-Entity-Component-System-Frameworks]] section.
 
 Otherwise, happy Baku-ing!
