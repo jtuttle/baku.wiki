@@ -63,4 +63,4 @@ end
 
 ## Next Steps
 
-That should be enough to get you started with the basic Baku flow. See the [[Tips and Tricks]] section for additional information on specific topics.
+That should be enough to get you started with the basic Baku flow. See the Tips and Tricks section in the sidebar for additional information on specific topics.
