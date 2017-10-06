@@ -61,4 +61,6 @@ def draw
 end
 ```
 
-That should be enough to get you started with the basic Baku flow. See the Tips and Tricks section for additional information on specific topics.
+## Next Steps
+
+That should be enough to get you started with the basic Baku flow. See the [[Tips and Tricks]] section for additional information on specific topics.
