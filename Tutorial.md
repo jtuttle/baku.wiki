@@ -1,4 +1,4 @@
-This example walks you through creating a simple Gosu game window with a single Entity that has a sprite that is drawn to the screen and can be moved with the keyboard.
+This tutorial walks you through creating a simple Gosu game window with a single Entity that has a sprite that is drawn to the screen and can be moved with the keyboard.
 
 ## Installing Gosu and Baku
 
