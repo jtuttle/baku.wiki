@@ -2,7 +2,7 @@ If you have some experience with other Entity Component Systems like Artemis or 
 
 ## Components
 
-Create components by overriding `Baku::Component` and calling `super()`. The example component below simple stores the x and y coordinates of an entity in a 2D space.
+Create components by overriding the `Baku::Component` constructor and calling `super()`. The example component below simple stores the x and y coordinates of an entity in a 2D space.
 
 ```
 class TransformComponent < Baku::Component
