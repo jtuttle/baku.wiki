@@ -151,12 +151,12 @@ Next, let's make some Systems that will move our sprite around and draw it to th
 
 ## Create Systems
 
-Systems contain the logic of our game and can be created by extending `Baku::System`. On each iteration of the game loop, a System will process any Entities that contain the Components specified in the System constructor.
+Systems contain the logic of our game. Usually you will be creating systems that process entities by extending `Baku::ComponentSystem`. On each iteration of the game loop, a ComponentSystem will process any Entities that contain the Components specified in the ComponentSystem constructor.
 
 Let's first create `input_system.rb` to move our Entity in response to keyboard input:
 
 ```
-class InputSystem < Baku::System
+class InputSystem < Baku::ComponentSystem
   def initialize
     super([TransformComponent], :update)
   end
@@ -184,7 +184,7 @@ We must also override the `System#process_entity` method with `entity` as the fi
 Now let's create a second system that will be responsible for drawing our Entity's sprite to the screen. It will require an Entity to have both a `SpriteComponent` and a `TransformComponent` and should be run during the `draw` step:
 
 ```
-class SpriteRenderSystem < Baku::System
+class SpriteRenderSystem < Baku::ComponentSystem
   def initialize
     super([SpriteComponent, TransformComponent], :draw)
   end
