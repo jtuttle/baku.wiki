@@ -19,10 +19,10 @@ end
 
 ## Systems
 
-Create systems by overriding `Baku::System` and calling `super()` to specify the components that an entity must possess in order for it to be processed by the system. The example system below will only operate on entities that possess both a `TransformComponent` and a `VelocityComponent`. You will also need to specify whether the system will be run during the `:update` or `:draw` loop.
+Create systems that process entities by overriding `Baku::ComponentSystem` and calling `super()` to specify the components that an entity must possess in order for it to be processed by the system. The example system below will only operate on entities that possess both a `TransformComponent` and a `VelocityComponent`. You will also need to specify whether the system will be run during the `:update` or `:draw` loop.
 
 ```
-class MovementSystem < Baku::System
+class MovementSystem < Baku::ComponentSystem
   def initialize
     super([TransformComponent, VelocityComponent], :update)
   end
